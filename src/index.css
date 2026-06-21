@@ -1,0 +1,7 @@
+@import "tailwindcss";
+/* body{
+    scroll-behavior: smooth;
+} */
+#button{
+    background: linear-gradient(transparent,black);
+}
