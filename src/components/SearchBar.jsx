@@ -1,4 +1,3 @@
-import React from "react";
 import { useState } from "react";
 import { setQuery } from "../redux/features/searchSlice";
 import { useDispatch } from "react-redux";
@@ -15,19 +14,21 @@ function SearchBar() {
           dispatch(setQuery(text));
           settext("");
         }}
-        className="flex gap-5 bg-gyay-900 p-10"
+        className="flex gap-4 items-center glass p-4 sm:p-6 rounded-lg"
       >
         <input
           type="text"
           placeholder="Search anything..."
-          className="border-2 w-full px-4 py-2 text-xl rounded outline-none"
+          className="flex-1 bg-transparent placeholder:text-slate-400 border border-transparent focus:border-accent-2 px-4 py-3 rounded-md text-lg outline-none"
           value={text}
           required
           onChange={(e) => {
             settext(e.target.value);
           }}
         />
-        <button className="active:scale-95 cursor-pointer">Search</button>
+        <button className="futuristic-btn" aria-label="Search">
+          Search
+        </button>
       </form>
     </div>
   );

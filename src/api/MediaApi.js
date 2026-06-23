@@ -16,7 +16,6 @@ export async function fetchPhoto(query, page = 1, per_page = 20) {
   });
 
   return response.data;
-  console.log(response.data.results);
 }
 
 export async function fetchVideos(query, per_page = 15) {
@@ -24,6 +23,5 @@ export async function fetchVideos(query, per_page = 15) {
     params: { query, per_page },
     headers: { Authorization: `${PEXELS_KEY}` },
   });
-    return res.data;
-  console.log(res.data.videos);
+  return res.data;
 }

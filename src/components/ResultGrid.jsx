@@ -1,9 +1,7 @@
-import React, { useState } from "react";
 import ResultCard from "./ResultCard";
 import { useEffect } from "react";
 import { fetchPhoto, fetchVideos } from "../api/MediaApi";
 import {
-  setQuery,
   setLoading,
   setError,
   setresults,
@@ -11,7 +9,6 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 
 function ResultGrid() {
-
   const dispatch = useDispatch();
   const { query, activeTab, results, loading, error } = useSelector(
     (store) => store.search,
@@ -31,44 +28,60 @@ function ResultGrid() {
             title: item.alt_description,
             thumbnail: item.urls.small,
             src: item.urls.small,
-            url:item.links.html
+            url: item.links.html,
           }));
         }
         if (activeTab == "videos") {
           let res = await fetchVideos(query);
-          data = res.videos.map((item) => ({
-            id: item.id,
-            type: "video",
-            title: item.user.name || "video",
-            thumbnail: item.image,
-            src: item.video_files?.[0]?.link,
-            url: item.links.html,
-          }));
+          data = res.videos.map((item) => {
+            const videoFile = item.video_files?.find((file) => file.quality === "sd") || item.video_files?.[0];
+            return {
+              id: item.id,
+              type: "video",
+              title: item.user?.name || item.user?.url || "Video",
+              thumbnail: item.image,
+              src: videoFile?.link || videoFile?.file || "",
+              url: item.url || item.video_files?.[0]?.link || "",
+            };
+          });
         }
         dispatch(setLoading(false));
         dispatch(setresults(data));
-      
-        
       } catch (error) {
         dispatch(setError(error.message));
       }
     };
     getData();
-  }, [query, activeTab]);
-  if (error) return <h1>Error</h1>;
-  if (loading) return <h1>Loading...</h1>
+  }, [query, activeTab, dispatch]);
+  if (error)
+    return (
+      <div className="py-12 text-center text-red-400">
+        Failed to load results.
+      </div>
+    );
+  if (loading)
+    return (
+      <div className="py-12 text-center text-slate-300 shimmer">
+        Loading results...
+      </div>
+    );
 
-  return <div className="flex justify-center w-full flex-wrap gap-6 overflow-auto">
-    {results.map((item, idx) => {
-      return (
-        <div key={idx}>
-          <a href={item.url} target="_blank">
+  return (
+    <div className="w-full">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+        {results.map((item, idx) => (
+          <a
+            key={item.id || idx}
+            href={item.url}
+            target="_blank"
+            rel="noreferrer"
+          >
             <ResultCard item={item} />
           </a>
-        </div>
-      );
-    })}
-  </div>;
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default ResultGrid;

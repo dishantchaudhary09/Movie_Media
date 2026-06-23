@@ -1,14 +1,11 @@
-import React from "react";
 import { useDispatch } from "react-redux";
 import { removeCollection } from "../redux/features/collectionSlice";
 function CollectionCard({ item }) {
-    
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-
-    const removeFromCollection = (item) => {
-        dispatch(removeCollection(item.id));
-    }
+  const removeFromCollection = (item) => {
+    dispatch(removeCollection(item.id));
+  };
   return (
     <div
       className={`w-[18vw] relative h-80 bg-white rounded-xl overflow-hidden
@@ -43,8 +40,8 @@ function CollectionCard({ item }) {
           {item.title}
         </h2>
         <button
-                  onClick={() => {
-                      removeFromCollection(item);
+          onClick={() => {
+            removeFromCollection(item);
             // addToCollection(item);
             // e.preventDefault();
             // e.stopPropagation();
