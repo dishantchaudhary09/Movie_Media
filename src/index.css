@@ -1,5 +1,4 @@
-
-@import 'tailwindcss';
+@import "tailwindcss";
 
 :root {
   --glass: rgba(255, 255, 255, 0.04);
@@ -8,55 +7,163 @@
   --text-color: #e6eef8;
 }
 
+
+* {
+  box-sizing: border-box;
+}
+
+
 html,
 body,
 #root {
   min-height: 100%;
+  width: 100%;
 }
+
+
+html {
+  scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
 
 body {
   margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
   color: var(--text-color);
-  background: radial-gradient(circle at top, rgba(124, 58, 237, 0.12), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(6, 182, 212, 0.12), transparent 28%),
+
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(124, 58, 237, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(6, 182, 212, 0.12),
+      transparent 28%
+    ),
     #020617;
 }
 
+
+/* Glass Effect */
 .glass {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.02),
-    rgba(255, 255, 255, 0.01)
-  );
-  backdrop-filter: blur(6px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,0.05),
+      rgba(255,255,255,0.01)
+    );
+
+  backdrop-filter: blur(12px) saturate(130%);
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+}
+
+
+/* Main container */
+.container-max {
+  width: 100%;
+  max-width: 1200px;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+
+/* Gradient Button Hover */
+.futuristic-btn {
+  transition: all .3s ease;
 }
 
 .futuristic-btn:hover {
   transform: scale(1.05);
 }
 
+
+/* Loading shimmer */
 .shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.02) 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.02)
+    );
+
   background-size: 200% 100%;
+
   animation: shimmer 2.5s linear infinite;
 }
 
+
+@keyframes shimmer {
+
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+
+}
+
+
+/* Floating animation */
 .float-y {
   animation: float 6s ease-in-out infinite;
 }
 
-/* small helpers */
-.container-max {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+}
+
+
+/* Bottom media overlay */
+.bottom-overlay {
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.9),
+      rgba(0,0,0,0.45),
+      transparent
+    );
+
+}
+
+
+/* Remove unwanted horizontal scroll */
+html,
+body {
+  overflow-x: hidden;
 }

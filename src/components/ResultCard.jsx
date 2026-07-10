@@ -3,22 +3,41 @@ import { addCollection } from "../redux/features/collectionSlice";
 
 function ResultCard({ item }) {
   const dispatch = useDispatch();
+
   const addToCollection = (item) => {
     dispatch(addCollection(item));
   };
+
   const mediaSrc = item.src || item.thumbnail || "";
+
   return (
-    <div className="group overflow-hidden rounded-3xl bg-slate-900 shadow-2xl shadow-slate-950/40 transition-transform duration-300 hover:-translate-y-1 hover:shadow-accent-2/30">
+    <div
+      className="
+      group relative overflow-hidden rounded-3xl
+      bg-slate-900
+      shadow-2xl shadow-slate-950/40
+      transition-all duration-300
+      hover:-translate-y-1
+      hover:shadow-accent-2/30
+      "
+    >
+      {/* Media */}
       <div className="aspect-[4/5] w-full overflow-hidden bg-slate-900">
         {item.type === "photo" ? (
           <img
-            className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
+            className="
+            h-full w-full object-cover object-center
+            transition duration-500
+            group-hover:scale-110
+            "
             src={mediaSrc}
             alt={item.title}
           />
         ) : item.type === "video" ? (
           <video
-            className="h-full w-full object-cover object-center"
+            className="
+            h-full w-full object-cover object-center
+            "
             autoPlay
             loop
             muted
@@ -27,29 +46,70 @@ function ResultCard({ item }) {
             poster={item.thumbnail}
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-slate-800 text-slate-200">
+          <div
+            className="
+          flex h-full items-center justify-center
+          bg-slate-800 text-slate-200
+          "
+          >
             No preview
           </div>
         )}
       </div>
 
-      <div className="p-4 glass flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <h2 className="truncate text-sm font-semibold text-white sm:text-base">
-            {item.title || "Untitled"}
-          </h2>
+      {/* Bottom Overlay */}
+      <div
+        className="
+        absolute bottom-0 left-0 w-full
+        p-4 pt-14
+        bg-gradient-to-t
+        from-black/90
+        via-black/50
+        to-transparent
+        "
+      >
+        <div className="flex items-end justify-between gap-3">
+          {/* Caption */}
+          <div className="min-w-0 flex-1">
+            <h2
+              className="
+              text-sm sm:text-base
+              font-semibold
+              text-white
+              line-clamp-2
+              "
+            >
+              {item.title || "Untitled"}
+            </h2>
+          </div>
+
+          {/* Save Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              addToCollection(item);
+            }}
+            className="
+            shrink-0
+            rounded-full
+            bg-white/20
+            backdrop-blur-md
+            border border-white/30
+            px-4 py-2
+            text-xs sm:text-sm
+            font-semibold
+            text-white
+            transition-all duration-300
+            hover:bg-white
+            hover:text-black
+            active:scale-90
+            "
+          >
+            Save
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            addToCollection(item);
-          }}
-          className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-gradient-to-r from-accent-1 to-accent-2 px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-accent-2/25 transition-transform duration-200 hover:scale-105"
-        >
-          Save
-        </button>
       </div>
     </div>
   );
