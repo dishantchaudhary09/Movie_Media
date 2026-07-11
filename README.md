@@ -45,7 +45,7 @@ VITE_PEXELS_KEY=your_pexels_api_key
 
 ## 🌐 Live Demo
 
-**Netlify:** *Add your live URL here*
+**Netlify:** *collectionmaker.netlify.app/*
 
 ## 👨‍💻 Developer
 
